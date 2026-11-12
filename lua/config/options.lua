@@ -9,9 +9,24 @@ vim.opt.cursorline = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.termguicolors = true
+
+-- Clipboard
 vim.schedule(function()
 	vim.o.clipboard = "unnamedplus"
 end)
+
+if vim.env.SSH_TTY then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local function paste()
+		return { vim.fn.getreg("", 1, true), vim.fn.getregtype("") }
+	end
+	vim.g.clipboard = {
+		name = "OSC 52",
+		copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+		paste = { ["+"] = paste, ["*"] = paste },
+	}
+end
+
 vim.opt.scrolloff = 10
 vim.opt.sidescrolloff = 10
 vim.opt.tabstop = 4
