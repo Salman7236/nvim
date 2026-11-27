@@ -110,7 +110,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		-- Toggle inlay hints
 		if client and client:supports_method("textDocument/inlayHint", event.buf) then
 			map("<leader>th", function()
-				vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
+				local filter = { bufnr = event.buf }
+				vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
 			end, "[T]oggle Inlay [H]ints")
 		end
 
