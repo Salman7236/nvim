@@ -6,5 +6,3 @@ require("fidget").setup({
 		override_vim_notify = true,
 	},
 })
-
-vim.notify = require("fidget.notification").notify
