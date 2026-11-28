@@ -295,6 +295,7 @@ vim.list_extend(ensure_installed, {
 	"yamlfmt",
 	"shfmt",
 	"djlint",
+	"prettierd",
 	"docker-language-server",
 	"stylua",
 })
