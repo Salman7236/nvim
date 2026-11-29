@@ -4,6 +4,8 @@
 -- ============================================================
 -- [[ Formatting ]]
 vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
+
+---@diagnostic disable-next-line: param-type-mismatch
 require("conform").setup({
 	notify_on_error = true,
 	format_on_save = function(bufnr)
@@ -35,14 +37,14 @@ require("conform").setup({
 		end
 	end,
 	default_format_opts = {
-		lsp_format = "fallback", -- Use external formatters if configured below, otherwise use LSP formatting. Set to `false` to disable LSP formatting entirely.
+		lsp_format = "fallback", -- Use external formatters if configured below, otherwise use LSP formatting. Set to `"never"` to disable LSP formatting entirely.
 	},
 	-- You can also specify external formatters in here.
 	formatters_by_ft = {
 		lua = { "stylua" },
 		rust = { "rustfmt" },
 		-- Conform can also run multiple formatters sequentially
-		python = { "ruff_fix", "ruff_format" },
+		python = { "ruff_organize_imports", "ruff_format" },
 		c = { "clang-format" },
 		sh = { "shfmt" },
 		bash = { "shfmt" },
@@ -59,14 +61,6 @@ require("conform").setup({
 		yaml = { "yamlfmt" },
 	},
 	formatters = {
-		ruff_fix = {
-			command = "ruff",
-			args = { "check", "--select", "I", "--fix", "--stdin-filename", "$FILENAME", "-" },
-		},
-		ruff_format = {
-			command = "ruff",
-			args = { "format", "--stdin-filename", "$FILENAME", "-" },
-		},
 		djlint = {
 			args = function(_, ctx)
 				local ft = vim.bo[ctx.buf].filetype
