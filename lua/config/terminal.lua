@@ -4,9 +4,9 @@ local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
 -- ============================================================================
 vim.api.nvim_create_autocmd("TermClose", {
 	group = augroup,
-	callback = function()
+	callback = function(args)
 		if vim.v.event.status == 0 then
-			vim.api.nvim_buf_delete(0, {})
+			vim.api.nvim_buf_delete(args.buf, {})
 		end
 	end,
 })
@@ -20,6 +20,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 	end,
 })
 
+---@type { buf: integer?, win: integer?, is_open: boolean }
 local terminal_state = { buf = nil, win = nil, is_open = false }
 
 local function FloatingTerminal()
@@ -63,7 +64,7 @@ local function FloatingTerminal()
 		end
 	end
 	if not has_terminal then
-		vim.fn.termopen(os.getenv("SHELL"))
+		vim.fn.jobstart(vim.o.shell, { term = true })
 	end
 
 	terminal_state.is_open = true
