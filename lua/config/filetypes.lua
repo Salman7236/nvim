@@ -6,7 +6,11 @@ vim.filetype.add({
 		["docker-compose.yml"] = "yaml.docker-compose",
 	},
 	pattern = {
-		["templates/.*%.html"] = "htmldjango",
+		[".*/templates/.*%.html"] = function(path)
+			if vim.fs.root(path, "manage.py") then
+				return "htmldjango"
+			end
+		end,
 		["compose[%.%-].*%.ya?ml"] = "yaml.docker-compose",
 		["docker%-compose[%.%-].*%.ya?ml"] = "yaml.docker-compose",
 	},
