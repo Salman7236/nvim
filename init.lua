@@ -50,7 +50,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
 		end
 
 		if name == "blink.cmp" and kind == "update" then
-			require("blink.cmp").build():wait(60000)
+			-- Rust builds can take longer than a minute; let Blink report completion asynchronously.
+			require("blink.cmp").build()
 		end
 	end,
 })
