@@ -5,36 +5,6 @@ require("config.filetypes")
 require("config.keybinds")
 require("config.terminal")
 require("config.diagnostics")
-require("plugins.tokyonight")
-require("plugins.mini")
-require("plugins.snacks")
-require("plugins.emmet")
-require("plugins.ts-autotag")
-require("plugins.fzf-lua")
-require("plugins.todo-comments")
-require("plugins.nvim-treesitter")
-require("plugins.fidget")
-require("plugins.gitsigns")
-require("plugins.which-key")
-require("plugins.conform")
-require("plugins.lsp")
-require("plugins.blink-cmp")
-require("plugins.LuaSnip")
-require("plugins.friendly-snippets")
-
--- [[ Basic Autocommands ]]
---  See `:help lua-guide-autocommands`
-
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
-vim.api.nvim_create_autocmd("TextYankPost", {
-	desc = "Highlight when yanking (copying) text",
-	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-	callback = function()
-		vim.hl.on_yank()
-	end,
-})
 
 --  In this section we set up some autocommands to run build
 --  steps for certain plugins after they are installed or updated.
@@ -79,8 +49,39 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			return
 		end
 
-		if name == "blink.cmp" then
+		if name == "blink.cmp" and kind == "update" then
 			require("blink.cmp").build():wait(60000)
 		end
+	end,
+})
+
+require("plugins.tokyonight")
+require("plugins.mini")
+require("plugins.snacks")
+require("plugins.emmet")
+require("plugins.ts-autotag")
+require("plugins.fzf-lua")
+require("plugins.todo-comments")
+require("plugins.nvim-treesitter")
+require("plugins.fidget")
+require("plugins.gitsigns")
+require("plugins.which-key")
+require("plugins.conform")
+require("plugins.lsp")
+require("plugins.blink-cmp")
+require("plugins.LuaSnip")
+require("plugins.friendly-snippets")
+
+-- [[ Basic Autocommands ]]
+--  See `:help lua-guide-autocommands`
+
+-- Highlight when yanking (copying) text
+--  Try it with `yap` in normal mode
+--  See `:help vim.hl.on_yank()`
+vim.api.nvim_create_autocmd("TextYankPost", {
+	desc = "Highlight when yanking (copying) text",
+	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
+	callback = function()
+		vim.hl.on_yank()
 	end,
 })
